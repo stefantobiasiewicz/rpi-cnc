@@ -29,6 +29,7 @@ addf stepgen.update-freq servo-thread
 # Spindle PWM
 ##############################################
 loadrt pwmgen output_type=0
+setp pwmgen.0.pwm-freq=5000
 addf pwmgen.update servo-thread
 addf pwmgen.make-pulses base-thread
 
