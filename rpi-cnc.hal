@@ -21,6 +21,7 @@ addf stepgen.make-pulses base-thread
 addf hal_gpio.write base-thread
 
 addf stepgen.capture-position servo-thread
+addf motion-command-handler servo-thread
 addf motion-controller servo-thread
 addf stepgen.update-freq servo-thread
 
@@ -59,6 +60,9 @@ net min-home-z <= hal_gpio.GPIO19-in
 # E-STOP
 net estop-ext <= hal_gpio.GPIO16-in
 net estop-ext => iocontrol.0.emc-enable-in
+
+#net estop-out <= iocontrol.0.user-enable-out
+#net estop-out => iocontrol.0.emc-enable-in
 
 ##############################################
 # Joint 0 - X
