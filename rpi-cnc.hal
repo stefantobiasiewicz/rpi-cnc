@@ -10,7 +10,10 @@ loadrt [EMCMOT]EMCMOT base_period_nsec=[EMCMOT]BASE_PERIOD servo_period_nsec=[EM
 #          GPIO13(Xen), GPIO22(Xstep), GPIO23(Xdir),
 #          GPIO24(Ystep), GPIO25(Ydir)
 
-loadrt hal_gpio inputs=GPIO16,GPIO19,GPIO20,GPIO21 pullup=GPIO16,GPIO19,GPIO20,GPIO21 outputs=GPIO5,GPIO6,GPIO12,GPIO13,GPIO22,GPIO23,GPIO24,GPIO25
+loadrt hal_gpio inputs=GPIO16,GPIO19,GPIO20,GPIO21 \
+        pullup=GPIO16,GPIO19,GPIO20,GPIO21 \
+        invert=GPIO16,GPIO19,GPIO20,GPIO21 \
+        outputs=GPIO5,GPIO6,GPIO12,GPIO13,GPIO22,GPIO23,GPIO24,GPIO25
 
 # Stepgen
 loadrt stepgen step_type=0,0,0
