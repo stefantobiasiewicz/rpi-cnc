@@ -12,7 +12,7 @@ loadrt [EMCMOT]EMCMOT base_period_nsec=[EMCMOT]BASE_PERIOD servo_period_nsec=[EM
 
 loadrt hal_gpio inputs=GPIO16,GPIO19,GPIO20,GPIO21 \
         pullup=GPIO16,GPIO19,GPIO20,GPIO21 \
-        invert=GPIO16,GPIO19,GPIO20,GPIO21 \
+        invert=GPIO16 \
         outputs=GPIO5,GPIO6,GPIO12,GPIO13,GPIO22,GPIO23,GPIO24,GPIO25
 
 # Stepgen
@@ -32,7 +32,7 @@ addf stepgen.update-freq servo-thread
 # Spindle PWM
 ##############################################
 loadrt pwmgen output_type=0
-setp pwmgen.0.pwm-freq=5000
+setp pwmgen.0.pwm-freq 5000
 addf pwmgen.update servo-thread
 addf pwmgen.make-pulses base-thread
 
@@ -57,9 +57,9 @@ net zdir => hal_gpio.GPIO6-out
 # Inputs
 ##############################################
 # Krańcówki: HOME + NEG LIMIT
-net min-home-x <= hal_gpio.GPIO21-in
-net min-home-y <= hal_gpio.GPIO20-in
-net min-home-z <= hal_gpio.GPIO19-in
+net min-home-x <= hal_gpio.GPIO21-in-not
+net min-home-y <= hal_gpio.GPIO20-in-not
+net min-home-z <= hal_gpio.GPIO19-in-not
 
 # E-STOP
 net estop-ext <= hal_gpio.GPIO16-in
